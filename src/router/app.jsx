@@ -1,7 +1,6 @@
 import React, { lazy, Suspense } from "react";
-import PropTypes from "prop-types";
-import {createBrowserRouter,RouterProvider } from "react-router-dom";
-import { connect } from "react-redux";
+import { createBrowserRouter } from "react-router";
+import { RouterProvider } from "react-router/dom";
 //总布局
 import RootLayout from "./rootLayout";
 //默认布局
@@ -52,8 +51,10 @@ const routes = [{
       path: "snacks",
       element: loadComponent(<Snacks />),
       children: [{
-        path: "one",
         index: true,
+        element: loadComponent(<One />)
+      }, {
+        path: "one",
         element: loadComponent(<One />)
       }, {
         path: "two",
@@ -88,10 +89,4 @@ const App = () => {
     </div>
   );
 };
-App.propTypes = {
-  route: PropTypes.object,
-  routes: PropTypes.arrayOf(Object)
-};
-export default connect(state => ({
-  state: state.state,
-}))(App);
+export default App;

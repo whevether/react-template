@@ -9,7 +9,11 @@ const apiBaseURL =
 export const axiosInstance = axios.create({
   baseURL: apiBaseURL
 });
+let interceptorsInstalled = false;
+
 export const request = () => {
+  if (interceptorsInstalled) return;
+  interceptorsInstalled = true;
   axiosInstance.interceptors.request.use((config) => {
     const token = getCookie("token");
     if (token) {
@@ -25,6 +29,7 @@ export const request = () => {
     }
   }, (err) => {
     const { response } = err;
+    if (!response) return Promise.reject(err);
     if ([400].indexOf(response.status) > -1) {
       alert("参数错误");
     }

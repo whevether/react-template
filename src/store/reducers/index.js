@@ -1,6 +1,4 @@
-import {combineReducers} from "redux";
+import { combineReducers } from "@reduxjs/toolkit";
 import home from "./home.js";
-const rootReducer = () => combineReducers({
-    home: home
-});
-export default rootReducer;
+
+export default combineReducers({ home });

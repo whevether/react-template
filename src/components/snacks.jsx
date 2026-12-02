@@ -1,12 +1,12 @@
 import React from "react";
-import {Link,Outlet} from "react-router-dom";
-import {head} from 'utils/head';
+import {Link,Outlet} from "react-router";
+import { usePageTitle } from "utils/head";
 // 子组件示例
   
 const Snacks = () =>{
+    usePageTitle("子组件");
     return(
         <>
-            {head('子组件')}
             <h2>小吃</h2>
             <ul>
                 <li><Link to="/snacks/one">辣条</Link></li>

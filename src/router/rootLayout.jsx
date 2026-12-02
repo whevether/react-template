@@ -1,7 +1,5 @@
 import React from "react";
-import PropTypes from "prop-types";
-import { connect } from "react-redux";
-import {Outlet} from "react-router-dom";
+import {Outlet} from "react-router";
 // 登入页布局
 
 const RootLayout = () => {
@@ -12,9 +10,4 @@ const RootLayout = () => {
     </div>
   );
 };
-RootLayout.propTypes = {
-  routes: PropTypes.object
-};
-export default connect(state => ({
-  home: state?.home
-}))(RootLayout);
+export default RootLayout;

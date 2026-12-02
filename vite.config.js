@@ -3,23 +3,22 @@ import reactRefresh from "@vitejs/plugin-react";
 import { fileURLToPath, URL } from "url";
 import { join } from 'node:path';
 import AutoImport from "unplugin-auto-import/vite";
-import { compression, defineAlgorithm } from "vite-plugin-compression2";
+import { compression } from "vite-plugin-compression2";
 import atImport from "postcss-import";
 import postcssPxtorem from 'postcss-pxtorem';
-// import { cdn } from 'vite-plugin-cdn2';
 import autoprefixer from "autoprefixer";
 const pathResolve = (dir) => fileURLToPath(new URL(dir, import.meta.url));
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), "");
+  const env = loadEnv(mode, pathResolve("."), "");
   const modeEnv = mode;
   return {
   root: "./src/",
   base: "/",
+  envDir: pathResolve("."),
   publicDir: "public",
   resolve: {
     alias: [{ find: "components", replacement: pathResolve("src/components/") },
-    { find: "constants", replacement: pathResolve("src/store/constants/") },
     { find: "actions", replacement: pathResolve("src/store/actions/") },
     { find: "reducers", replacement: pathResolve("src/store/reducers/") },
     { find: "router", replacement: pathResolve("src/router/") },
@@ -37,7 +36,7 @@ export default defineConfig(({ mode }) => {
     },
     postcss: {
       plugins: [
-        atImport({ path: join(__dirname, "src`") }),
+        atImport({ path: join(import.meta.dirname, "src") }),
         autoprefixer(),
         postcssPxtorem({
           rootValue: 16,
@@ -53,25 +52,19 @@ export default defineConfig(({ mode }) => {
   },
   plugins: [
     reactRefresh(),
-    // cdn({modules: [{ name: 'react', relativeModule: './umd/react.production.min.js' },{ name: 'react-dom', relativeModule: './umd/react-dom.production.min.js', aliases: ['client'] }, 'react-router-dom','axios','echarts','redux','react-redux'] }),
     AutoImport({
-      imports: ["react", "react-router-dom"]
+      imports: ["react", "react-router"]
     }),
     (modeEnv === "production") && compression({
       include: /^(?!.*min\.js$).*\.(js|json|css|scss)$/i,
       threshold: 10240,
        algorithms: [
         'gzip',
-        'brotliCompress',
-        defineAlgorithm('deflate', { level: 9 })
+        'brotliCompress'
       ],
-      deleteOriginalAssets: true,
+      deleteOriginalAssets: false,
       // ext: ".gz",
     })],
-  define: {
-    "process.env": {
-    }
-  },
   server: {
     // test 环境不使用反向代理，直接请求 VITE_APP_API_BASE_URL
     proxy: mode === "test" ? {} : {
@@ -96,14 +89,14 @@ export default defineConfig(({ mode }) => {
     },
     reportCompressedSize: (modeEnv === "production") ? false : true,
     sourcemap: (modeEnv === "production") ? false : true,
-    rollupOptions: {
+    rolldownOptions: {
       input: {
         app: pathResolve("src/index.html")
       },
       // external: [
       //   'react',
       //   'react-dom',
-      //   'react-router-dom',
+      //   'react-router',
       //   'redux',
       //   'react-redux',
       //   'axios',

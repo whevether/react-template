@@ -19,7 +19,6 @@ const config = {
     fullySpecified: false,
     alias: {
       components: resolve(__dirname, "src/components/"),
-      constants: resolve(__dirname, "src/store/constants/"),
       actions: resolve(__dirname, "src/store/actions/"),
       reducers: resolve(__dirname, "src/store/reducers/"),
       router: resolve(__dirname, "src/router/"),
@@ -77,7 +76,7 @@ const config = {
   },
   plugins: [
     AutoImport({
-      imports: ["react","react-router-dom"],
+      imports: ["react","react-router"],
     }),
     new ReactRefreshWebpackPlugin({overlay: false}),
     new webpack.DefinePlugin({
@@ -93,7 +92,7 @@ const config = {
       patterns: [
         {
           from: resolve(__dirname, "src/public/assets"),
-          to: resolve(__dirname, "dist/assets"),
+          to: "assets",
           // ignore: ['.*']
         }
       ]
@@ -214,7 +213,7 @@ const config = {
             options: {
               postcssOptions: {
                 plugins: [
-                  atImport({ path: join(__dirname, "src`") }),
+                  atImport({ path: join(__dirname, "src") }),
                   autoprefixer(),
                   postcssPxtorem({
                     rootValue: 16,

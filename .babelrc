@@ -19,6 +19,12 @@
     "superIsCallableConstructor": true
   },
   "env": {
+    "test": {
+      "presets": [
+        ["@babel/preset-env", { "targets": { "node": "current" }, "modules": "commonjs" }],
+        ["@babel/preset-react", { "runtime": "classic" }]
+      ]
+    },
     "development": {
       "presets": [
         ["@babel/preset-react", { "runtime": "classic" }],
@@ -27,7 +33,7 @@
       "plugins": [
         ["babel-plugin-polyfill-corejs3", {
           "method": "entry-global",
-          "version": "3.50"
+          "version": "3.51"
         }],
         "@babel/plugin-transform-class-properties",
         "@babel/plugin-transform-json-strings",
@@ -46,7 +52,7 @@
       "plugins": [
         ["babel-plugin-polyfill-corejs3", {
           "method": "entry-global",
-          "version": "3.50"
+          "version": "3.51"
         }],
         "@babel/plugin-transform-react-constant-elements",
         "babel-plugin-transform-react-remove-prop-types",

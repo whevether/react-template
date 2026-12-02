@@ -1,16 +1,16 @@
-import * as types from "constants/types";
-// 初始数据
-let initData = {
-  data: null,
-};
-export default function home(state = initData, action) {
-  switch (action.type) {
-    case types.FETCH_DATA:
+import { createSlice } from "@reduxjs/toolkit";
+
+const home = createSlice({
+  name: "home",
+  initialState: { data: null },
+  reducers: {
+    setData(state, action) {
       if (action.payload) {
-        return { ...state, data: action.payload };
+        state.data = action.payload;
       }
-      break;
-    default:
-      return state;
-  }
-}
+    },
+  },
+});
+
+export const { setData } = home.actions;
+export default home.reducer;
