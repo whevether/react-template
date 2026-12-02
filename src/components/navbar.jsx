@@ -1,5 +1,5 @@
 import React from "react";
-import {NavLink} from "react-router-dom";
+import {NavLink} from "react-router";
 const NavBar = ()=>{
   return (
     <div className="header">
@@ -9,7 +9,7 @@ const NavBar = ()=>{
       {" | "}
       <NavLink to="/snacks" className={({ isActive }) => "nav-link" + (isActive ? " activated" : "")}>说明</NavLink>
       {" | "}
-      <NavLink to="/keep" className={({ isActive }) => "nav-link" + (isActive ? " activated" : "")}>react v18 新api</NavLink>
+      <NavLink to="/keep" className={({ isActive }) => "nav-link" + (isActive ? " activated" : "")}>组件示例</NavLink>
     </div>
   );
 };

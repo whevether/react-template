@@ -1,6 +1,5 @@
 import React from "react";
-import PropTypes from "prop-types";
-import {Outlet} from "react-router-dom";
+import {Outlet} from "react-router";
 // 登入页布局
 
 const RootLayout = () => {
@@ -10,8 +9,5 @@ const RootLayout = () => {
       <Outlet />
     </div>
   );
-};
-RootLayout.propTypes = {
-  routes: PropTypes.object
 };
 export default RootLayout;

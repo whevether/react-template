@@ -1,6 +1,5 @@
 import React from "react";
-import PropTypes from "prop-types";
-import { Outlet } from "react-router-dom";
+import { Outlet } from "react-router";
 // 登入页布局
 const LoginLayout = () => {
   return (
@@ -11,8 +10,5 @@ const LoginLayout = () => {
       <p className="footer" ><a href="https://beian.miit.gov.cn/" target="_blank">Copyright © 2022 湘ICP备2022009830号</a></p>
     </div>
   );
-};
-LoginLayout.propTypes = {
-  routes: PropTypes.object
 };
 export default LoginLayout;

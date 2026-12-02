@@ -1,6 +1,6 @@
 # React Template
 
-> React 19.x 脚手架，支持 **Webpack 5.x** 与 **Vite 7.x** 双构建方案。
+> React 19.x 脚手架，支持 **Webpack 5.x** 与 **Vite 8.x** 双构建方案。
 
 [![示例](./screen/1.gif)](https://react.zytravel.shop "示例")  
 **[在线演示](https://react.zytravel.shop)**
@@ -9,7 +9,7 @@
 
 ## 环境要求
 
-- **Node.js** ≥ 20
+- **Node.js** `^22.22.0 || >=24.11.0`
 - **npm** ≥ 10
 
 ---
@@ -19,14 +19,10 @@
 ### 安装依赖
 
 ```bash
-npm i
+npm ci
 ```
 
-若遇依赖冲突，可使用：
-
-```bash
-npm i --legacy-peer-deps
-```
+Jest 的间接依赖 `babel-preset-current-node-syntax` 在 Babel 8 下会跳过仅供 Babel 7 使用的语法插件。项目为这一依赖链配置了 Babel peer 版本覆盖。
 
 ### 开发
 
@@ -41,6 +37,7 @@ npm i --legacy-peer-deps
 |------|------|
 | `npm run buildvite` | Vite 生产环境构建 |
 | `npm run buildvite:test` | Vite 测试环境构建 |
+| `npm run build` | Webpack 生产环境构建 |
 | `npm run build:prod` | Webpack 生产环境构建并打开 dist 预览 |
 | `npm run build:test` | Webpack 测试环境构建并打开 dist 预览 |
 
@@ -60,7 +57,7 @@ npm i --legacy-peer-deps
 
 安装或启动前会自动执行：
 
-- **preinstall**：检查 Node 版本（需 ≥ 20）
+- **preinstall**：检查 Node 版本
 - **prestart** / **predev**：启动前输出提示并执行 `remove-dist`
 - **prebuild** / **prebuildvite**：构建前执行 `clean-dist` 与 `lint`
 
@@ -74,7 +71,7 @@ npm i --legacy-peer-deps
 
 ## 路由与页面结构
 
-项目使用 **React Router v7** 的 `createBrowserRouter` + `RouterProvider`，采用嵌套路由与布局。
+项目使用 **React Router v8** 的 `createBrowserRouter` + `RouterProvider`，采用嵌套路由与布局。
 
 ### 路由一览
 
@@ -125,9 +122,9 @@ npm i --legacy-peer-deps
 |--------|------|
 | `VITE_APP_ENV` | 环境标识：development / production / test |
 | `VITE_APP_API_BASE_URL` | 默认 API 基础地址 |
-| `VITE_APP_PAYMENT_API_BASE_URL` | 支付/账户类 API 基础地址 |
+| `VITE_APP_PROXY_TARGET` | 开发环境 API 代理目标 |
 
-开发时 Vite 会按 `vite.config.js` 中的 `server.proxy` 将 `/api`、`/api/payment` 代理到对应后端。
+开发时 Vite 会按 `vite.config.js` 中的 `server.proxy` 将 `/api` 代理到 `VITE_APP_PROXY_TARGET` 配置的后端。
 
 ---
 
@@ -165,12 +162,7 @@ location / {
 
 ## 构建产物说明（Webpack）
 
-若使用 Webpack 构建，入口会拆成：
-
-- `dist/js/vendor.js`：第三方依赖
-- `dist/js/app.js`：业务代码
-
-HTML 中按顺序引用即可。
+Webpack 自动将带内容哈希的 runtime、vendor 和 app 脚本注入 `dist/index.html`。
 
 ---
 

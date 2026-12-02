@@ -1,7 +1,6 @@
 import React from "react";
 import {setCookie} from "utils/storage";
-import PropTypes from "prop-types";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 const Login = () => {
   let navigate = useNavigate();
   const onLogin = () =>{
@@ -15,8 +14,5 @@ const Login = () => {
       <h3 style={{cursor: "pointer"}} onClick={onLogin}>登入</h3>
     </>
   );
-};
-Login.propTypes = {
-  history: PropTypes.object
 };
 export default Login;

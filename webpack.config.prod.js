@@ -49,32 +49,18 @@ const config = {
     //输出目录
     path: resolve(__dirname, "dist"),
     publicPath: "/",
-    filename: "js/[name]-[hash].js?v=[chunkhash]",
-    chunkFilename: "js/[name]-[hash].js?v=[chunkhash]",
+    clean: true,
+    filename: "js/[name]-[contenthash:8].js",
+    chunkFilename: "js/[name]-[contenthash:8].js",
   },
   optimization: {
+    runtimeChunk: "single",
     minimize: true,
     minimizer: [
       new TerserPlugin({
         extractComments: false,
         exclude: /\/excludes/,
         parallel: 4,
-        terserOptions: {
-          ecma: undefined,
-          parse: {},
-          compress: true,
-          mangle: true, // Note `mangle.properties` is `false` by default.
-          module: false,
-          // Deprecated
-          output: null,
-          format: null,
-          toplevel: false,
-          nameCache: false,
-          ie8: false,
-          keep_classnames: undefined,
-          keep_fnames: false,
-          safari10: false,
-        },
       }),
       new CssMinimizerPlugin()
     ],
@@ -120,21 +106,21 @@ const config = {
   },
   plugins: [
     AutoImport({
-      imports: ["react","react-router-dom"],
+      imports: ["react", "react-router"],
     }),
     // 编译环境变量
     new webpack.DefinePlugin(GLOBALS),
     new MiniCssExtractPlugin({
       // Options similar to the same options in webpackOptions.output
       // both options are optional eea1d28b685828b67788
-      filename: "css/[name]-[hash].css?v=[chunkhash]",
-      chunkFilename: "css/[id]-[hash].css?v=[chunkhash]"
+      filename: "css/[name]-[contenthash:8].css",
+      chunkFilename: "css/[id]-[contenthash:8].css"
     }),
     new CopyWebpackPlugin({
       patterns: [
         {
           from: resolve(__dirname, "src/public/assets"),
-          to: resolve(__dirname, "dist/assets"),
+          to: "assets",
           // ignore: ['.*']
         }
       ]
@@ -177,7 +163,13 @@ const config = {
       {
         test: /\.jsx?$/,
         exclude: /node_modules/,
-        use: [{ loader: "babel-loader", options: { cacheDirectory: true } }]
+        use: [{
+          loader: "babel-loader",
+          options: {
+            envName: "production",
+            cacheDirectory: true,
+          },
+        }]
       },
       {
         test: /\.eot(\?v=\d+.\d+.\d+)?$/,
@@ -285,7 +277,7 @@ const config = {
             options: {
               postcssOptions: {
                 plugins: [
-                  atImport({ path: join(__dirname, "src`") }),
+                  atImport({ path: join(__dirname, "src") }),
                   autoprefixer(),
                   postcssPxtorem({
                     rootValue: 16,

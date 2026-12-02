@@ -1,16 +1,9 @@
-import {exec} from 'child_process';
+const [major, minor] = process.versions.node.split(".").map(Number);
+const supported =
+  (major === 22 && minor >= 22) ||
+  (major === 24 && minor >= 11) ||
+  major > 24;
 
-exec('node -v', function (err, stdout) {
-  if (err) throw err;
-
-  const version = stdout.trim().slice(1);
-  const [major, minor] = version.split('.').map(Number);
-  const ok =
-    (major === 22 && minor >= 18) ||
-    (major === 24 && minor >= 11) ||
-    major > 24;
-
-  if (!ok) {
-    throw new Error('node.js版本不正确，必须为 ^22.18.0 或 >=24.11.0（Babel 8 要求）...');
-  }
-});
+if (!supported) {
+  throw new Error("当前项目需要 Node.js ^22.22.0 或 >=24.11.0。");
+}

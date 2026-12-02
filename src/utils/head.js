@@ -1,3 +1,7 @@
-export const head = (name) => {
-    document.getElementsByTagName('title')[0].innerText = name;
-  };
+import { useEffect } from "react";
+
+export function usePageTitle(title) {
+  useEffect(() => {
+    document.title = title;
+  }, [title]);
+}

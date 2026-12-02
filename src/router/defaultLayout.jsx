@@ -1,9 +1,8 @@
 import React from "react";
-import PropTypes from "prop-types";
 import Navbar from "components/navbar";
 import {isGranted,getCookie} from "utils/storage";
 import {permission} from "utils/permission";
-import {Outlet,Navigate,useLocation} from "react-router-dom";
+import {Outlet,Navigate,useLocation} from "react-router";
 // 登入页布局
 
 const DefaultLayout = () => {
@@ -35,9 +34,5 @@ const DefaultLayout = () => {
       renderProtectedRoute()
       
   );
-};
-DefaultLayout.propTypes = {
-  routes: PropTypes.object,
-  home: PropTypes.object
 };
 export default DefaultLayout;
